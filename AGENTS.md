@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Trizen Academy architecture
+
+- Keep public content in TanStack Start routes and persist enquiries and approved editable content in Lovable Cloud; this preserves search-friendly pages and maintainability without building an LMS.
