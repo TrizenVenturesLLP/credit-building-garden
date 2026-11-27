@@ -14,7 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      academy_enquiries: {
+        Row: {
+          college: string | null
+          contact_name: string
+          created_at: string
+          designation: string | null
+          education_level: string | null
+          email: string
+          enquiry_type: string
+          expected_students: number | null
+          id: string
+          institution_name: string | null
+          message: string | null
+          phone: string
+          preferred_timeline: string | null
+          program_interest: string
+          status: string
+        }
+        Insert: {
+          college?: string | null
+          contact_name: string
+          created_at?: string
+          designation?: string | null
+          education_level?: string | null
+          email: string
+          enquiry_type: string
+          expected_students?: number | null
+          id?: string
+          institution_name?: string | null
+          message?: string | null
+          phone: string
+          preferred_timeline?: string | null
+          program_interest: string
+          status?: string
+        }
+        Update: {
+          college?: string | null
+          contact_name?: string
+          created_at?: string
+          designation?: string | null
+          education_level?: string | null
+          email?: string
+          enquiry_type?: string
+          expected_students?: number | null
+          id?: string
+          institution_name?: string | null
+          message?: string | null
+          phone?: string
+          preferred_timeline?: string | null
+          program_interest?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
