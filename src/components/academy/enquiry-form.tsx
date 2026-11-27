@@ -63,52 +63,55 @@ export function EnquiryForm({ type }: EnquiryFormProps) {
       message: textValue(formData, "message"),
     };
 
-    const parsed = isStudent
-      ? studentEnquirySchema.safeParse({
+    setSubmitting(true);
+    try {
+      if (isStudent) {
+        const parsed = studentEnquirySchema.safeParse({
           ...shared,
           college: textValue(formData, "college"),
           education_level: textValue(formData, "education_level"),
-        })
-      : institutionEnquirySchema.safeParse({
+        });
+        if (!parsed.success) {
+          setErrorMessage(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+          return;
+        }
+        const { error } = await supabase.from("academy_enquiries").insert({
+          enquiry_type: "student",
+          contact_name: parsed.data.contact_name,
+          phone: parsed.data.phone,
+          email: parsed.data.email,
+          program_interest: parsed.data.program_interest,
+          college: parsed.data.college,
+          education_level: parsed.data.education_level,
+          message: parsed.data.message || null,
+        });
+        if (error) throw new Error("The enquiry could not be saved.");
+      } else {
+        const parsed = institutionEnquirySchema.safeParse({
           ...shared,
           institution_name: textValue(formData, "institution_name"),
           designation: textValue(formData, "designation"),
           expected_students: textValue(formData, "expected_students"),
           preferred_timeline: textValue(formData, "preferred_timeline"),
         });
-
-    if (!parsed.success) {
-      setErrorMessage(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const payload = isStudent
-        ? {
-            enquiry_type: "student" as const,
-            contact_name: parsed.data.contact_name,
-            phone: parsed.data.phone,
-            email: parsed.data.email,
-            program_interest: parsed.data.program_interest,
-            college: parsed.data.college,
-            education_level: parsed.data.education_level,
-            message: parsed.data.message || null,
-          }
-        : {
-            enquiry_type: "institution" as const,
-            contact_name: parsed.data.contact_name,
-            phone: parsed.data.phone,
-            email: parsed.data.email,
-            program_interest: parsed.data.program_interest,
-            institution_name: parsed.data.institution_name,
-            designation: parsed.data.designation,
-            expected_students: parsed.data.expected_students,
-            preferred_timeline: parsed.data.preferred_timeline,
-            message: parsed.data.message || null,
-          };
-      const { error } = await supabase.from("academy_enquiries").insert(payload);
-      if (error) throw new Error("The enquiry could not be saved.");
+        if (!parsed.success) {
+          setErrorMessage(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+          return;
+        }
+        const { error } = await supabase.from("academy_enquiries").insert({
+          enquiry_type: "institution",
+          contact_name: parsed.data.contact_name,
+          phone: parsed.data.phone,
+          email: parsed.data.email,
+          program_interest: parsed.data.program_interest,
+          institution_name: parsed.data.institution_name,
+          designation: parsed.data.designation,
+          expected_students: parsed.data.expected_students,
+          preferred_timeline: parsed.data.preferred_timeline,
+          message: parsed.data.message || null,
+        });
+        if (error) throw new Error("The enquiry could not be saved.");
+      }
       setSubmitted(true);
       formRef.current?.reset();
     } catch {
