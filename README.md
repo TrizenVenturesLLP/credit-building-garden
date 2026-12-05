@@ -28,4 +28,5 @@ npm run dev
 ## CapRover deployment
 
 The root `captain-definition` and `Dockerfile` build and serve the TanStack Start Node server on
-port 3000. Lovable builds continue to use their configured Nitro preset.
+port 80, matching CapRover's default container HTTP port. Lovable builds continue to use their
+configured Nitro preset.
