@@ -8,6 +8,13 @@
       "when": 1795754404127,
       "tag": "0000_create_academy_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796445652265,
+      "tag": "0001_secure_academy_manager_access",
+      "breakpoints": true
     }
   ]
 }

@@ -32,3 +32,4 @@ use the editor.
 ## Trizen Academy architecture
 
 - Keep public content in TanStack Start routes and persist enquiries and approved editable content in Lovable Cloud; this preserves search-friendly pages and maintainability without building an LMS.
+- Keep public academy pages in route files with shared presentation under academy components; protect manager tools with authenticated role checks and database row policies so private enquiries never reach public visitors.
